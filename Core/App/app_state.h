@@ -22,8 +22,7 @@ typedef enum
 	MODE_TRACK = 0,
 	MODE_REMOTE,
 	MODE_TEST,			/*测试模式：绕开所有 PID，直接用滑杆给开环占空比*/
-	MODE_BLANK,
-	MODE_COUNT,
+	MODE_COUNT,			/*模式个数，不是模式，只给按键取模用*/
 } SysMode;
 
 /*结束原因*/

@@ -190,7 +190,7 @@ static void Display_BuildKDVLine(char *Dst)
   * @brief  INIT 状态界面
   * @note   循迹：第 2~4 行 KP / KI / KD，速度跟在 KD 后面
   *         遥控：第 2~4 行 KP / KI / KD，左列速度环、右列转向环
-  *         空白：只有模式名
+  *         测试：三个开环滑杆的值
   */
 static void Display_BuildInit(void)
 {
@@ -222,17 +222,9 @@ static void Display_BuildInit(void)
 		Display_BuildParamPairLine(Line, "KD", SpeedPID.Kd, SteerPID.Kd);
 		Display_SetLine(3, Line);
 	}
-	else if (g_mode == MODE_TEST)
-	{
-		Display_BuildTest();
-	}
 	else
 	{
-		Display_SetLine(0, "BLANK MODE");
-
-		Display_SetLine(1, "");
-		Display_SetLine(2, "");
-		Display_SetLine(3, "");
+		Display_BuildTest();		/*只剩测试模式，用 else 收尾*/
 	}
 }
 

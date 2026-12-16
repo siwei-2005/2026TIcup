@@ -28,6 +28,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 project(${CMAKE_PROJECT_NAME})
 message("Build type: " ${CMAKE_BUILD_TYPE})
 
+# 【优化等级】Debug 档默认是 -O0（完全不优化），当前 Flash 已占 72%。
+# 改成 -Os：实测 47232 B → 35624 B（-24.6%），RAM 3264 B 不变。
+# 位置放在 project() 之后，用于覆盖 cmake/gcc-arm-none-eabi.cmake 里的 -O0：
+# 那个工具链文件每次 CubeMX 生成代码都会被覆盖，而本文件只在第一次生成。
+set(CMAKE_C_FLAGS_DEBUG "-Os -g3")
+
 # Enable CMake support for ASM and C languages
 enable_language(C ASM)
 

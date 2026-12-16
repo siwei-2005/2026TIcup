@@ -92,9 +92,9 @@ void Control_Init(void)
 	SpeedPID.Kd = 0.0f;
 	SpeedPID.OutMax = CONTROL_PWM_MAX;
 	SpeedPID.OutMin = -CONTROL_PWM_MAX;
-	SpeedPID.ErrorIntMax = 2000.0f;
-	SpeedPID.ErrorIntMin = -2000.0f;
-	SpeedPID.OutOffset = 0.0f;
+	SpeedPID.ErrorIntMax = 1200.0f;
+	SpeedPID.ErrorIntMin = -1200.0f;
+	SpeedPID.OutOffset = 13.0f;
 	PID_Init(&SpeedPID);
 
 	/*转向环：PI，输出差分 PWM*/
